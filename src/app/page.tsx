@@ -215,7 +215,7 @@ export default function Home() {
             {[
               { label: 'Projects Built', value: '10+', icon: '🚀' },
               { label: 'Technologies', value: '15+', icon: '⚡' },
-              { label: 'Years Experience', value: '2+', icon: '💼' },
+              { label: 'Years Experience', value: '1+', icon: '💼' },
               { label: 'CGPA', value: personalInfo.education.cgpa, icon: '🎓' },
             ].map((stat, index) => (
               <motion.div
