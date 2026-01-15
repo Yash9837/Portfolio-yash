@@ -19,7 +19,7 @@ const roles = [
 const heroImages = [
   '/images/Mypictures/e76ef161-9787-41ad-aa25-508b351de45f.JPG',
   '/images/Mypictures/IMG_5319.JPG',
-  '/images/Mypictures/IMG_0817.JPG',
+  '/images/Mypictures/IMG_0817.jpg',
 ];
 
 const techStack = [
