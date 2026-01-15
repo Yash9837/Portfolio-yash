@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Github, Smartphone, Monitor, Search, Sparkles, Folder, Code } from 'lucide-react';
 import { projects } from '@/data/projects';
@@ -137,96 +138,97 @@ export default function Projects() {
               className="grid grid-cols-1 md:grid-cols-2 gap-6"
             >
               {filteredProjects.map((project, index) => (
-                <motion.div
-                  key={project.id}
-                  initial={{ opacity: 0, y: 30, scale: 0.95 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  whileHover={{ y: -6, scale: 1.02 }}
-                  className="group relative rounded-3xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-500"
-                >
-                  {/* Project Image with Overlay */}
-                  <div className="h-56 relative overflow-hidden">
-                    {project.image ? (
-                      <Image
-                        src={project.image}
-                        alt={project.title}
-                        fill
-                        className="object-cover transition-transform duration-700 group-hover:scale-110"
-                      />
-                    ) : (
-                      <div className="h-full bg-gradient-to-br from-primary-500 to-accent-500" />
-                    )}
-
-                    {/* Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:from-black/80 transition-all duration-500" />
-
-                    {/* Featured Badge */}
-                    {project.featured && (
-                      <div className="absolute top-4 left-4">
-                        <span className="flex items-center gap-1.5 px-3 py-1.5 bg-white/20 backdrop-blur-md text-white text-xs font-semibold rounded-full border border-white/20">
-                          <Sparkles className="h-3 w-3" />
-                          Featured
-                        </span>
-                      </div>
-                    )}
-
-                    {/* Links in Corner */}
-                    <div className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
-                      {Object.entries(project.links).map(([linkType, url]) => (
-                        url && (
-                          <motion.a
-                            key={linkType}
-                            href={url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            whileHover={{ scale: 1.1 }}
-                            className="p-2 rounded-xl bg-white/20 backdrop-blur-md border border-white/20 text-white hover:bg-white/30 transition-all"
-                          >
-                            {getLinkIcon(linkType)}
-                          </motion.a>
-                        )
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Content */}
-                  <div className="absolute bottom-0 left-0 right-0 p-5">
-                    <h3 className="text-xl font-bold text-white mb-2">
-                      {project.title}
-                    </h3>
-
-                    <p className="text-white/80 text-sm mb-4 line-clamp-2">
-                      {project.description}
-                    </p>
-
-                    {/* Technologies */}
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.technologies.slice(0, 4).map((tech) => (
-                        <span
-                          key={tech}
-                          className={`px-2.5 py-1 text-xs font-medium rounded-lg backdrop-blur-md border border-white/10 ${filter === tech
-                            ? 'bg-primary-500/60 text-white'
-                            : 'bg-white/15 text-white'
-                            }`}
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                      {project.technologies.length > 4 && (
-                        <span className="px-2.5 py-1 text-xs font-medium rounded-lg bg-primary-500/40 text-white">
-                          +{project.technologies.length - 4}
-                        </span>
+                <Link key={project.id} href={`/projects/${project.id}`}>
+                  <motion.div
+                    initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    whileHover={{ y: -6, scale: 1.02 }}
+                    className="group relative rounded-3xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-500 h-full"
+                  >
+                    {/* Project Image with Overlay */}
+                    <div className="h-56 relative overflow-hidden">
+                      {project.image ? (
+                        <Image
+                          src={project.image}
+                          alt={project.title}
+                          fill
+                          className="object-cover transition-transform duration-700 group-hover:scale-110"
+                        />
+                      ) : (
+                        <div className="h-full bg-gradient-to-br from-primary-500 to-accent-500" />
                       )}
-                    </div>
-                  </div>
 
-                  {/* Shine Effect */}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none">
-                    <div className="absolute top-0 left-[-100%] w-1/2 h-full bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12 group-hover:left-[200%] transition-all duration-1000 ease-out" />
-                  </div>
-                </motion.div>
+                      {/* Gradient Overlay */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:from-black/80 transition-all duration-500" />
+
+                      {/* Featured Badge */}
+                      {project.featured && (
+                        <div className="absolute top-4 left-4">
+                          <span className="flex items-center gap-1.5 px-3 py-1.5 bg-white/20 backdrop-blur-md text-white text-xs font-semibold rounded-full border border-white/20">
+                            <Sparkles className="h-3 w-3" />
+                            Featured
+                          </span>
+                        </div>
+                      )}
+
+                      {/* Links in Corner */}
+                      <div className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                        {Object.entries(project.links).map(([linkType, url]) => (
+                          url && (
+                            <motion.a
+                              key={linkType}
+                              href={url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              whileHover={{ scale: 1.1 }}
+                              className="p-2 rounded-xl bg-white/20 backdrop-blur-md border border-white/20 text-white hover:bg-white/30 transition-all"
+                            >
+                              {getLinkIcon(linkType)}
+                            </motion.a>
+                          )
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Content */}
+                    <div className="absolute bottom-0 left-0 right-0 p-5">
+                      <h3 className="text-xl font-bold text-white mb-2">
+                        {project.title}
+                      </h3>
+
+                      <p className="text-white/80 text-sm mb-4 line-clamp-2">
+                        {project.description}
+                      </p>
+
+                      {/* Technologies */}
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.technologies.slice(0, 4).map((tech) => (
+                          <span
+                            key={tech}
+                            className={`px-2.5 py-1 text-xs font-medium rounded-lg backdrop-blur-md border border-white/10 ${filter === tech
+                              ? 'bg-primary-500/60 text-white'
+                              : 'bg-white/15 text-white'
+                              }`}
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                        {project.technologies.length > 4 && (
+                          <span className="px-2.5 py-1 text-xs font-medium rounded-lg bg-primary-500/40 text-white">
+                            +{project.technologies.length - 4}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Shine Effect */}
+                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none">
+                      <div className="absolute top-0 left-[-100%] w-1/2 h-full bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12 group-hover:left-[200%] transition-all duration-1000 ease-out" />
+                    </div>
+                  </motion.div>
+                </Link>
               ))}
             </motion.div>
           </AnimatePresence>

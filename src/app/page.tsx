@@ -421,111 +421,117 @@ export default function Home() {
           {/* Bento-style Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {projects.filter(project => project.featured).map((project, index) => (
-              <motion.div
+              <Link
                 key={project.id}
-                initial={{ opacity: 0, y: 40, scale: 0.95 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.6, delay: index * 0.15 }}
-                viewport={{ once: true }}
-                whileHover={{ y: -8, scale: 1.02 }}
-                className={`group relative rounded-3xl overflow-hidden cursor-pointer ${index === 0 ? 'md:col-span-2 md:row-span-2' : ''
-                  }`}
+                href={`/projects/${project.id}`}
+                className={index === 0 ? 'md:col-span-2 md:row-span-2' : ''}
               >
-                {/* Card Background with Image */}
-                <div className={`relative ${index === 0 ? 'h-[400px] md:h-[500px]' : 'h-[280px]'} overflow-hidden`}>
-                  {project.image ? (
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-110"
-                    />
-                  ) : (
-                    <div className="absolute inset-0 bg-gradient-to-br from-primary-500 to-accent-500" />
-                  )}
-
-                  {/* Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10 group-hover:from-black/90 group-hover:via-black/50 transition-all duration-500" />
-
-                  {/* Decorative Blur */}
-                  <div className="absolute inset-0 backdrop-blur-[1px] group-hover:backdrop-blur-0 transition-all duration-500" />
-                </div>
-
-                {/* Content Overlay */}
-                <div className="absolute inset-0 flex flex-col justify-end p-6">
-                  {/* Featured Badge */}
-                  <motion.div
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 + 0.3 }}
-                    className="absolute top-4 left-4"
-                  >
-                    <span className="flex items-center gap-1.5 px-3 py-1.5 bg-white/20 backdrop-blur-md text-white text-xs font-semibold rounded-full border border-white/20">
-                      <Sparkles className="h-3 w-3" />
-                      Featured
-                    </span>
-                  </motion.div>
-
-                  {/* Links */}
-                  <div className="absolute top-4 right-4 flex gap-2">
-                    {project.links.github && (
-                      <a
-                        href={project.links.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="p-2 rounded-xl bg-white/20 backdrop-blur-md border border-white/20 text-white hover:bg-white/30 transition-all"
-                      >
-                        <Github className="h-4 w-4" />
-                      </a>
+                <motion.div
+                  initial={{ opacity: 0, y: 40, scale: 0.95 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.6, delay: index * 0.15 }}
+                  viewport={{ once: true }}
+                  whileHover={{ y: -8, scale: 1.02 }}
+                  className="group relative rounded-3xl overflow-hidden cursor-pointer h-full"
+                >
+                  {/* Card Background with Image */}
+                  <div className={`relative ${index === 0 ? 'h-[400px] md:h-[500px]' : 'h-[280px]'} overflow-hidden`}>
+                    {project.image ? (
+                      <Image
+                        src={project.image}
+                        alt={project.title}
+                        fill
+                        className="object-cover transition-transform duration-700 group-hover:scale-110"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 bg-gradient-to-br from-primary-500 to-accent-500" />
                     )}
-                    {(project.links.live || project.links.appStore) && (
-                      <a
-                        href={project.links.live || project.links.appStore}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="p-2 rounded-xl bg-white/20 backdrop-blur-md border border-white/20 text-white hover:bg-white/30 transition-all"
-                      >
-                        <ExternalLink className="h-4 w-4" />
-                      </a>
-                    )}
+
+                    {/* Gradient Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10 group-hover:from-black/90 group-hover:via-black/50 transition-all duration-500" />
+
+                    {/* Decorative Blur */}
+                    <div className="absolute inset-0 backdrop-blur-[1px] group-hover:backdrop-blur-0 transition-all duration-500" />
                   </div>
 
-                  {/* Project Info */}
-                  <div className="space-y-3">
-                    <h3 className={`font-bold text-white ${index === 0 ? 'text-2xl md:text-3xl' : 'text-xl'}`}>
-                      {project.title}
-                    </h3>
+                  {/* Content Overlay */}
+                  <div className="absolute inset-0 flex flex-col justify-end p-6">
+                    {/* Featured Badge */}
+                    <motion.div
+                      initial={{ opacity: 0, x: -10 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.1 + 0.3 }}
+                      className="absolute top-4 left-4"
+                    >
+                      <span className="flex items-center gap-1.5 px-3 py-1.5 bg-white/20 backdrop-blur-md text-white text-xs font-semibold rounded-full border border-white/20">
+                        <Sparkles className="h-3 w-3" />
+                        Featured
+                      </span>
+                    </motion.div>
 
-                    <p className={`text-white/80 ${index === 0 ? 'text-base line-clamp-3' : 'text-sm line-clamp-2'}`}>
-                      {project.description}
-                    </p>
-
-                    {/* Tech Stack */}
-                    <div className="flex flex-wrap gap-2 pt-2">
-                      {project.technologies.slice(0, index === 0 ? 5 : 3).map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2.5 py-1 bg-white/15 backdrop-blur-md text-white text-xs rounded-lg font-medium border border-white/10"
+                    {/* Links */}
+                    <div className="absolute top-4 right-4 flex gap-2">
+                      {project.links.github && (
+                        <button
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            window.open(project.links.github, '_blank');
+                          }}
+                          className="p-2 rounded-xl bg-white/20 backdrop-blur-md border border-white/20 text-white hover:bg-white/30 transition-all"
                         >
-                          {tech}
-                        </span>
-                      ))}
-                      {project.technologies.length > (index === 0 ? 5 : 3) && (
-                        <span className="px-2.5 py-1 bg-primary-500/40 backdrop-blur-md text-white text-xs rounded-lg font-medium">
-                          +{project.technologies.length - (index === 0 ? 5 : 3)} more
-                        </span>
+                          <Github className="h-4 w-4" />
+                        </button>
+                      )}
+                      {(project.links.live || project.links.appStore) && (
+                        <button
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            window.open(project.links.live || project.links.appStore, '_blank');
+                          }}
+                          className="p-2 rounded-xl bg-white/20 backdrop-blur-md border border-white/20 text-white hover:bg-white/30 transition-all"
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                        </button>
                       )}
                     </div>
-                  </div>
-                </div>
 
-                {/* Shine Effect on Hover */}
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
-                  <div className="absolute top-0 left-[-100%] w-1/2 h-full bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12 group-hover:left-[200%] transition-all duration-1000 ease-out" />
-                </div>
-              </motion.div>
+                    {/* Project Info */}
+                    <div className="space-y-3">
+                      <h3 className={`font-bold text-white ${index === 0 ? 'text-2xl md:text-3xl' : 'text-xl'}`}>
+                        {project.title}
+                      </h3>
+
+                      <p className={`text-white/80 ${index === 0 ? 'text-base line-clamp-3' : 'text-sm line-clamp-2'}`}>
+                        {project.description}
+                      </p>
+
+                      {/* Tech Stack */}
+                      <div className="flex flex-wrap gap-2 pt-2">
+                        {project.technologies.slice(0, index === 0 ? 5 : 3).map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-2.5 py-1 bg-white/15 backdrop-blur-md text-white text-xs rounded-lg font-medium border border-white/10"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                        {project.technologies.length > (index === 0 ? 5 : 3) && (
+                          <span className="px-2.5 py-1 bg-primary-500/40 backdrop-blur-md text-white text-xs rounded-lg font-medium">
+                            +{project.technologies.length - (index === 0 ? 5 : 3)} more
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Shine Effect on Hover */}
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+                    <div className="absolute top-0 left-[-100%] w-1/2 h-full bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12 group-hover:left-[200%] transition-all duration-1000 ease-out" />
+                  </div>
+                </motion.div>
+              </Link>
             ))}
           </div>
 
