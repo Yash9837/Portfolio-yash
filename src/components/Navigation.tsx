@@ -6,16 +6,18 @@ import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Sun, Moon, Download } from 'lucide-react';
 import { useTheme } from '@/lib/theme-context';
-import { personalInfo } from '@/data/personal';
 
 const navItems = [
   { name: 'Home', href: '/' },
   { name: 'About', href: '/about' },
   { name: 'Experience', href: '/experience' },
   { name: 'Projects', href: '/projects' },
+  { name: 'Contact', href: '/contact' },
+];
+
+const moreItems = [
   { name: 'Achievements', href: '/achievements' },
   { name: 'Certifications', href: '/certifications' },
-  { name: 'Contact', href: '/contact' },
 ];
 
 export default function Navigation() {
@@ -41,108 +43,136 @@ export default function Navigation() {
     document.body.removeChild(link);
   };
 
+  const isActivePath = (href: string) => {
+    if (href === '/') return pathname === '/';
+    return pathname.startsWith(href);
+  };
+
   return (
     <>
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? 'bg-white/90 dark:bg-gray-900/90 backdrop-blur-md shadow-soft'
+        transition={{ duration: 0.5, ease: 'easeOut' }}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
+            ? 'bg-white/80 dark:bg-gray-950/80 backdrop-blur-xl shadow-sm border-b border-gray-200/50 dark:border-gray-800/50'
             : 'bg-transparent'
-        }`}
+          }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="flex justify-between items-center h-16">
             {/* Logo */}
-            <Link href="/" className="flex items-center space-x-2">
+            <Link href="/" className="flex items-center gap-2 group">
               <motion.div
                 whileHover={{ scale: 1.05 }}
-                className="text-2xl font-bold gradient-text"
+                whileTap={{ scale: 0.95 }}
+                className="w-9 h-9 rounded-lg bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center text-white font-bold text-sm shadow-sm"
               >
-                {personalInfo.name.split(' ').map(name => name[0]).join('')}
+                YG
               </motion.div>
             </Link>
 
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-8">
+            {/* Desktop Navigation - Centered */}
+            <div className="hidden md:flex items-center gap-1">
               {navItems.map((item) => (
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`relative px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                    pathname === item.href
-                      ? 'text-primary-500 dark:text-primary-400'
-                      : 'text-gray-600 dark:text-gray-300 hover:text-primary-500 dark:hover:text-primary-400'
-                  }`}
+                  className="relative px-3 py-2"
                 >
-                  {pathname === item.href && (
+                  <span className={`text-sm font-medium transition-colors ${isActivePath(item.href)
+                      ? 'text-primary-600 dark:text-primary-400'
+                      : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                    }`}>
+                    {item.name}
+                  </span>
+                  {isActivePath(item.href) && (
                     <motion.div
-                      layoutId="activeTab"
-                      className="absolute inset-0 bg-primary-100 dark:bg-primary-900/30 rounded-lg"
-                      initial={false}
-                      transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+                      layoutId="nav-underline"
+                      className="absolute bottom-0 left-3 right-3 h-0.5 bg-primary-500 rounded-full"
+                      transition={{ type: 'spring', stiffness: 500, damping: 35 }}
                     />
                   )}
-                  <span className="relative z-10">{item.name}</span>
                 </Link>
               ))}
+
+              {/* More dropdown for less important pages */}
+              <div className="relative group">
+                <button className="px-3 py-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">
+                  More
+                </button>
+                <div className="absolute top-full right-0 mt-1 py-2 w-40 bg-white dark:bg-gray-900 rounded-lg shadow-lg border border-gray-200 dark:border-gray-800 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                  {moreItems.map((item) => (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      className={`block px-4 py-2 text-sm transition-colors ${isActivePath(item.href)
+                          ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20'
+                          : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800'
+                        }`}
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
             </div>
 
             {/* Desktop Actions */}
-            <div className="hidden md:flex items-center space-x-4">
+            <div className="hidden md:flex items-center gap-2">
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={toggleTheme}
-                className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+                className="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
                 aria-label="Toggle theme"
               >
                 {theme === 'light' ? (
-                  <Moon className="h-5 w-5 text-gray-600 dark:text-gray-300" />
+                  <Moon className="h-4 w-4" />
                 ) : (
-                  <Sun className="h-5 w-5 text-gray-600 dark:text-gray-300" />
+                  <Sun className="h-4 w-4" />
                 )}
               </motion.button>
 
               <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={handleDownloadResume}
-                className="flex items-center space-x-2 px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white rounded-lg transition-colors"
+                className="flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-sm font-medium rounded-lg hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
               >
-                <Download className="h-4 w-4" />
-                <span className="text-sm font-medium">Resume</span>
+                <Download className="h-3.5 w-3.5" />
+                Resume
               </motion.button>
             </div>
 
-            {/* Mobile menu button */}
-            <div className="md:hidden flex items-center space-x-2">
+            {/* Mobile Actions */}
+            <div className="flex md:hidden items-center gap-2">
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={toggleTheme}
-                className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+                className="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
                 aria-label="Toggle theme"
               >
                 {theme === 'light' ? (
-                  <Moon className="h-5 w-5 text-gray-600 dark:text-gray-300" />
+                  <Moon className="h-4 w-4" />
                 ) : (
-                  <Sun className="h-5 w-5 text-gray-600 dark:text-gray-300" />
+                  <Sun className="h-4 w-4" />
                 )}
               </motion.button>
 
-              <button
+              <motion.button
+                whileTap={{ scale: 0.95 }}
                 onClick={() => setIsOpen(!isOpen)}
-                className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+                className="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
                 aria-label="Toggle menu"
               >
                 {isOpen ? (
-                  <X className="h-6 w-6 text-gray-600 dark:text-gray-300" />
+                  <X className="h-5 w-5" />
                 ) : (
-                  <Menu className="h-6 w-6 text-gray-600 dark:text-gray-300" />
+                  <Menu className="h-5 w-5" />
                 )}
-              </button>
+              </motion.button>
             </div>
           </div>
         </div>
@@ -154,40 +184,43 @@ export default function Navigation() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="md:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700"
+              transition={{ duration: 0.2 }}
+              className="md:hidden bg-white dark:bg-gray-950 border-t border-gray-200 dark:border-gray-800 overflow-hidden"
             >
-              <div className="px-4 py-6 space-y-4">
-                {navItems.map((item) => (
+              <div className="px-4 py-4 space-y-1">
+                {[...navItems, ...moreItems].map((item) => (
                   <Link
                     key={item.name}
                     href={item.href}
                     onClick={() => setIsOpen(false)}
-                    className={`block px-4 py-3 rounded-lg text-base font-medium transition-all duration-200 ${
-                      pathname === item.href
-                        ? 'bg-primary-100 dark:bg-primary-900/30 text-primary-500 dark:text-primary-400'
-                        : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
-                    }`}
+                    className={`block px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${isActivePath(item.href)
+                        ? 'bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400'
+                        : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-900'
+                      }`}
                   >
                     {item.name}
                   </Link>
                 ))}
-                
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={handleDownloadResume}
-                  className="w-full flex items-center justify-center space-x-2 px-4 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-lg transition-colors"
-                >
-                  <Download className="h-4 w-4" />
-                  <span className="text-base font-medium">Download Resume</span>
-                </motion.button>
+
+                <div className="pt-3 mt-3 border-t border-gray-200 dark:border-gray-800">
+                  <button
+                    onClick={() => {
+                      handleDownloadResume();
+                      setIsOpen(false);
+                    }}
+                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-sm font-medium rounded-lg"
+                  >
+                    <Download className="h-4 w-4" />
+                    Download Resume
+                  </button>
+                </div>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
       </motion.nav>
 
-      {/* Spacer for fixed navigation */}
+      {/* Spacer */}
       <div className="h-16" />
     </>
   );
